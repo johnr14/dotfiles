@@ -9,6 +9,11 @@ Take what you want, give credit when needed :)
 
 # TOFIX
 
+# TODO
+- Configure easy backup/restore (borg)
+- Multiple firefox profiles
+
+
 
 # Installation
 `ASK=1 
