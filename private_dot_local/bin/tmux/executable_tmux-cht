@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# Extract bind-key lines with comments from tmux.conf
+bind_keys=$(grep -E "^bind-key" ~/.config/tmux.conf | grep -v "^#" | sed 's/^bind-key//' | sed 's/^[[:space:]]*//' | sed 's/#/ - /')
+
+# Display in a scrollable window with fuzzy search
+echo "$bind_keys" | fzf --height=80% --reverse --prompt="Search: " --bind="esc:abort" --preview="echo {} | sed 's/^[[:space:]]*//' | sed 's/#/ - /'"
