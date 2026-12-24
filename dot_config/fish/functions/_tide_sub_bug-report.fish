@@ -4,7 +4,7 @@ function _tide_sub_bug-report
     set -l fish_path (status fish-path)
 
     if set -q _flag_clean
-        HOME=(mktemp -d) $fish_path --init-command "curl --silent \
+        HOME=(mktemp -d) $fish_path --init-command "curl --silent --max-time 10 --connect-timeout 5 \
         https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish |
         source && fisher install ilancosman/tide@v6"
     else if set -q _flag_verbose
@@ -51,7 +51,7 @@ function _tide_sub_bug-report
 end
 
 function _tide_check_version -a program_name repo_name regex_to_get_version current_version
-    curl --silent https://github.com/$repo_name/releases/latest |
+    curl --silent --max-time 5 --connect-timeout 3 https://github.com/$repo_name/releases/latest |
         string match -r ".*$repo_name/releases/tag/$regex_to_get_version.*" |
         read --local --line __ latestVersion
 

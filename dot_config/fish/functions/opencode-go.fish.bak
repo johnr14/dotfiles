@@ -1,0 +1,5 @@
+function opencode-go --wraps opencode --description "Launch opencode with opencode_go profile (oh-my-openagent beta)"
+    set -lx OPENCODE_CONFIG_DIR $HOME/.config/opencode_go
+    set -lx OPENCODE_CONFIG $HOME/.config/opencode_go/opencode.json
+    opencode $argv
+end

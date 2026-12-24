@@ -42,3 +42,16 @@ bind \cu backward-kill-line
 bind \cp print_command_line
 
 end
+
+# opencode
+fish_add_path /home/rek/.opencode/bin
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
+
+
+
+
+
+

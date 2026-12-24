@@ -29,14 +29,14 @@ function fish_greeting -d "This will show the greeting screen"
 
     # Neofetch
     if command -s fastfetch >/dev/null
-        fastfetch
+        timeout 10 fastfetch --processing-timeout 5000
     else if command -s /usr/bin/neofetch >/dev/null
         /usr/bin/neofetch --disable packages resolution theme icons --color_blocks off --backend off
     end
 
     #dfc
     if command -s dfc >/dev/null
-        unbuffer dfc -d -T -t ext2,ext3,ext4,zfs,btrfs,fuseblk,ntfs,fat,xfs,nfs,fuse 2&>/dev/null | tail -n +2 | sort | awk '!seen[$1]++'
+        unbuffer timeout 5 dfc -d -T -t ext2,ext3,ext4,zfs,btrfs,fuseblk,ntfs,fat,xfs,nfs,fuse 2&>/dev/null | tail -n +2 | sort | awk '!seen[$1]++'
     end
 
     set_color -o brblue
@@ -46,11 +46,11 @@ function fish_greeting -d "This will show the greeting screen"
     #  echo ""
 
     #set PUBLICIP $(curl -s ifconfig.co 2> /dev/null)
-    set PUBLICIP $(curl -s ifconfig.co/json 2> /dev/null | jq '.ip' | sed 's/\"//g') 
+    set PUBLICIP $(curl -s --max-time 5 --connect-timeout 3 ifconfig.co/json 2> /dev/null | jq '.ip' | sed 's/\"//g') 
     set VALIDIP $(echo $PUBLICIP | grep -E "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)")
 
     if test $VALIDIP
-        set REVDNS $(host $VALIDIP 2> /dev/null | awk '{ print substr($NF, 1, length($NF)-1)}')
+        set REVDNS $(timeout 5 host $VALIDIP 2> /dev/null | awk '{ print substr($NF, 1, length($NF)-1)}')
         #printf 'Public IP = %s %80s\n' "${LIGHTBLUE}$PUBLICIP${WHITE}" "Reverse DNS = ${LIGHTBLUE}$REVDNS${WHITE}" # Right alignment of REVDNS
         echo "Public IP = $PUBLICIP            $REVDNS"
     else

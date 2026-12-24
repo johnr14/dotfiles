@@ -1,0 +1,24 @@
+{
+    "deepseek-ai/DeepSeek-V3": {
+        "max_tokens": 4096,
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096,
+        "input_cost_per_token": 0.00000125,
+        "output_cost_per_token": 0.00000125,
+        "litellm_provider": "together_ai",
+        "mode": "chat"
+    },
+    "openai/Qwen/Qwen3-32B-AWQ": {
+        "max_tokens": 8192,
+        "max_input_tokens": 32000,
+        "max_output_tokens": 8192, 
+        "input_cost_per_token": 0.000000,
+        "output_cost_per_token": 0.000000,
+        "supports_function_calling": true,
+        "supports_tool_choice": true,
+        "supports_reasoning": true,
+        "mode": "chat",
+        "litellm_provider" : "openai",
+    },
+}
+
